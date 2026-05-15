@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serra Nevada — Estágio FOCA | Abr–Mai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#042C53;--blue:#185FA5;--mid:#378ADD;--light:#A8CBEE;--pale:#D6E8F7;--bg:#F2F7FC;--white:#FFFFFF;--text:#0A1A2E;--muted:#5A7A9A;--a1:#3BA3D0;--a2:#1A7A4A;--a3:#E8B020;--vel:#E8501A;--rec:#9B59B6;--tec:#5A7A9A}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Familjen Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 80% 20%,rgba(55,138,221,.18) 0%,transparent 60%),radial-gradient(ellipse 40% 80% at 10% 80%,rgba(24,95,165,.25) 0%,transparent 50%),repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 41px)}
+.hero-content{position:relative;z-index:2;padding:48px 48px 40px}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:12px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,72px);font-weight:900;line-height:.95;letter-spacing:-1px}
+.hero h1 span{color:var(--mid)}
+.hero-sub{margin-top:16px;font-size:15px;color:var(--light);font-family:'DM Mono',monospace;letter-spacing:.5px}
+.hero-stats{display:flex;gap:0;margin-top:32px;border-top:1px solid rgba(255,255,255,.1);padding-top:24px}
+.hero-stat{flex:1;padding-right:24px;border-right:1px solid rgba(255,255,255,.08);margin-right:24px}
+.hero-stat:last-child{border-right:none;margin-right:0}
+.hero-stat-val{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--mid);line-height:1}
+.hero-stat-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sticky-nav{background:var(--navy);border-bottom:2px solid var(--blue);position:sticky;top:0;z-index:100;display:flex;overflow-x:auto;padding:0 32px}
+.sticky-nav a{display:block;padding:14px 20px;color:var(--light);text-decoration:none;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.sticky-nav a:hover,.sticky-nav a.active{color:var(--white);border-bottom-color:var(--mid)}
+.container{max-width:1400px;margin:0 auto;padding:0 32px}
+.section{padding:56px 0}
+.section-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-title::before{content:'';display:inline-block;width:4px;height:28px;background:var(--mid);border-radius:2px}
+.section-sub{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:1.5px;margin-bottom:32px;margin-left:16px}
+.week-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.week-tab{padding:8px 20px;background:var(--white);border:2px solid var(--pale);border-radius:6px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:1px;color:var(--muted);cursor:pointer;transition:all .2s}
+.week-tab:hover{border-color:var(--mid);color:var(--blue)}
+.week-tab.active{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.sessions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.session-card{background:var(--white);border:1px solid #DCE8F5;border-radius:12px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.session-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(4,44,83,.1)}
+.card-header{padding:16px 20px 12px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid #EEF4FA}
+.card-session-num{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:2px}
+.card-title-block{flex:1}
+.card-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.2}
+.card-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:3px}
+.card-type-badge{padding:3px 10px;border-radius:20px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.type-a1{background:rgba(59,163,208,.12);color:#1A6A90}.type-a2{background:rgba(26,122,74,.12);color:#1A7A4A}
+.type-a3{background:rgba(232,176,32,.12);color:#9A6A10}.type-vel{background:rgba(232,80,26,.12);color:#C03010}
+.type-rec{background:rgba(155,89,182,.12);color:#7A4A9A}.type-misto{background:rgba(90,122,154,.12);color:#3A5A7A}
+.type-tl{background:rgba(200,150,42,.15);color:#8A5A10}.type-mpl{background:rgba(232,80,26,.15);color:#C03010}
+.type-adap{background:rgba(55,138,221,.12);color:#185FA5}
+.card-metrics{padding:12px 20px;display:flex;gap:20px;background:#FAFCFF;border-bottom:1px solid #EEF4FA}
+.card-metric{text-align:center}
+.card-metric-val{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--blue)}
+.card-metric-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.stress-bar-wrap{padding:10px 20px;border-bottom:1px solid #EEF4FA}
+.stress-bar-label{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:5px}
+.stress-bar-track{height:5px;background:#EEF4FA;border-radius:3px;overflow:hidden}
+.stress-bar-fill{height:100%;border-radius:3px}
+.card-zones{padding:12px 20px;border-bottom:1px solid #EEF4FA}
+.zone-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.zone-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;width:32px;color:var(--muted)}
+.zone-bar-track{flex:1;height:8px;background:#EEF4FA;border-radius:4px;overflow:hidden}
+.zone-bar-fill{height:100%;border-radius:4px}
+.zone-pct{font-family:'DM Mono',monospace;font-size:10px;width:36px;text-align:right;color:var(--muted)}
+.card-expand-btn{display:block;width:100%;padding:10px;background:none;border:none;border-top:1px solid #EEF4FA;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);cursor:pointer;transition:background .15s}
+.card-expand-btn:hover{background:var(--pale)}
+.session-full-content{display:none}
+.session-full-content.visible{display:block}
+/* SET BLOCKS */
+.set-block{padding:14px 20px;border-top:1px solid #EEF4FA}
+.set-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.set-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:2px 9px;border-radius:3px;font-weight:700}
+.sl-aq{background:#EEF4FA;color:#5A7A9A}
+.sl-pre{background:rgba(59,163,208,.12);color:#1A6A90}
+.sl-main{background:rgba(26,122,74,.12);color:#1A7A4A}
+.sl-vel{background:rgba(232,80,26,.12);color:#C03010}
+.sl-rc{background:rgba(155,89,182,.12);color:#7A4A9A}
+.sl-note{background:rgba(200,150,42,.15);color:#8A5A10}
+.set-vol{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-left:auto;background:#F2F7FC;padding:2px 8px;border-radius:3px}
+.set-content{font-family:'DM Mono',monospace;font-size:11.5px;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.set-content .r{color:#C03010;font-weight:700}
+.set-content .z{color:#1A7A4A;font-weight:700}
+.set-content .m{color:#8A5A10}
+.set-content .i{color:var(--muted)}
+.set-content .n{color:#7A4A9A;font-style:italic}
+/* SUMMARY */
+.summary-section{padding:56px 0;background:var(--white)}
+.summary-table-wrap{overflow-x:auto}
+.summary-table{width:100%;border-collapse:collapse;font-size:13px}
+.summary-table th{background:var(--navy);color:var(--white);padding:12px 16px;text-align:left;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.summary-table td{padding:12px 16px;border-bottom:1px solid #EEF4FA;font-family:'DM Mono',monospace;font-size:12px;vertical-align:middle}
+.summary-table tr:hover td{background:#F2F7FC}
+.summary-table tr.total-row td{background:var(--pale);font-weight:700;color:var(--navy)}
+.vol-chip{display:inline-block;padding:3px 10px;background:var(--pale);border-radius:4px;color:var(--blue);font-weight:600}
+.stress-chip{display:inline-block;padding:3px 10px;border-radius:4px;font-weight:600}
+.stress-low{background:rgba(59,163,208,.15);color:#1A6A90}.stress-med{background:rgba(26,122,74,.15);color:#1A7A4A}
+.stress-high{background:rgba(232,176,32,.15);color:#9A6A10}.stress-vhigh{background:rgba(232,80,26,.15);color:#C03010}
+/* CHARTS */
+.charts-section{padding:56px 0}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:900px){.charts-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--white);border:1px solid #DCE8F5;border-radius:12px;padding:24px}
+.chart-card.wide{grid-column:1/-1}
+.chart-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.chart-subtitle{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-bottom:20px}
+.donut-wrap{display:flex;align-items:center;gap:32px}
+.donut-legend{flex:1}
+.legend-item{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text)}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.legend-pct{margin-left:auto;font-weight:600;color:var(--navy)}
+.zone-legend-strip{display:flex;gap:16px;flex-wrap:wrap;padding:16px 0;margin-bottom:24px}
+.zone-chip{display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text)}
+.zone-dot{width:10px;height:10px;border-radius:2px}
+footer{background:var(--navy);color:var(--muted);padding:32px 48px;font-family:'DM Mono',monospace;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer span{color:var(--mid)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.session-card{animation:fadeUp .3s ease both}
+@media(max-width:640px){.hero-content{padding:32px 20px}.hero-stats{flex-wrap:wrap}.container{padding:0 16px}.sessions-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Federação Portuguesa de Natação · Clube de Natação de Figueira</div>
+    <h1>Serra<br><span>Nevada</span></h1>
+    <div class="hero-sub">Estágio de Altitude · FOCA · 16 Abr — 8 Mai 2026 · 50 metros</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">34</div><div class="hero-stat-lbl">Sessões</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">196 km</div><div class="hero-stat-lbl">Volume Total</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">2 804</div><div class="hero-stat-lbl">Stress Total</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">22</div><div class="hero-stat-lbl">Dias</div></div>
+    </div>
+  </div>
+</div>
+<nav class="sticky-nav">
+  <a href="#sessoes" class="active">Sessões</a>
+  <a href="#resumo">Resumo Semanal</a>
+  <a href="#zonas">Análise de Zonas</a>
+</nav>
+<section class="section" id="sessoes">
+  <div class="container">
+    <div class="section-title">Sessões de Treino</div>
+    <div class="section-sub">CLIQUE EM "VER PLANO COMPLETO" PARA EXPANDIR CADA SESSÃO COM TODOS OS SETS DETALHADOS</div>
+    <div class="zone-legend-strip">
+      <div class="zone-chip"><div class="zone-dot" style="background:#3BA3D0"></div>A1 — Aeróbio Extensivo</div>
+      <div class="zone-chip"><div class="zone-dot" style="background:#1A7A4A"></div>A2 — Aeróbio Intensivo</div>
+      <div class="zone-chip"><div class="zone-dot" style="background:#E8B020"></div>A3 — Limiar</div>
+      <div class="zone-chip"><div class="zone-dot" style="background:#E8501A"></div>VEL/MÁX — Velocidade</div>
+      <div class="zone-chip"><div class="zone-dot" style="background:#9B59B6"></div>REC — Recuperação</div>
+      <div class="zone-chip"><div class="zone-dot" style="background:#5A7A9A"></div>TEC — Técnica</div>
+    </div>
+    <div class="week-tabs">
+      <button class="week-tab active" data-week="all">Todas</button>
+      <button class="week-tab" data-week="1">Semana 1 · 17–25 Abr</button>
+      <button class="week-tab" data-week="2">Semana 2 · 27 Abr–2 Mai</button>
+      <button class="week-tab" data-week="3">Semana 3 · 3–8 Mai</button>
+    </div>
+    <div class="sessions-grid" id="sessionsGrid"></div>
+  </div>
+</section>
+<section class="summary-section" id="resumo">
+  <div class="container">
+    <div class="section-title">Resumo Semanal</div>
+    <div class="section-sub">VOLUME · DURAÇÃO · STRESS · DISTRIBUIÇÃO DE ZONAS POR MICROCICLO</div>
+    <div class="summary-table-wrap"><table class="summary-table" id="summaryTable"></table></div>
+  </div>
+</section>
+<section class="charts-section" id="zonas">
+  <div class="container">
+    <div class="section-title">Análise de Zonas de Treino</div>
+    <div class="section-sub">PERCENTAGEM DE VOLUME POR ZONA · SEMANAL E GLOBAL</div>
+    <div class="charts-grid">
+      <div class="chart-card wide">
+        <div class="chart-title">Volume por Sessão & Stress Acumulado</div>
+        <div class="chart-subtitle">BARRAS = VOLUME (km) · LINHA VERMELHA = STRESS</div>
+        <div id="volChart" style="height:220px;position:relative"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Distribuição Global de Zonas</div>
+        <div class="chart-subtitle">% DO VOLUME TOTAL DO ESTÁGIO</div>
+        <div id="globalDonut" class="donut-wrap"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Zonas por Semana (%)</div>
+        <div class="chart-subtitle">VOLUME RELATIVO POR MICROCICLO</div>
+        <div id="weekZonesChart" style="height:280px"></div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-title">Volume Absoluto por Zona e Semana</div>
+        <div class="chart-subtitle">km POR ZONA EM CADA MICROCICLO</div>
+        <div id="absZonesChart" style="height:260px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div>Clube de Natação de Figueira da Foz · FOCA · Estágio Serra Nevada 2026</div>
+  <div>Dados: <span>commit/swimming</span> · FPN</div>
+</footer>
+<script>
+
+const mkS=(l,t,v,c)=>({l,t,v,c});
+const sessions=[
+// ══ SEMANA 1 ════════════════════════════════════════════════════════════════
+{id:1,week:1,date:'Sex 17 Abr',period:'AM',title:'Adaptação',type:'adap',typeLabel:'ADAPTAÇÃO',
+ vol:6000,dur:120,stress:52,zones:{a1:62,a2:15,a3:0,vel:0,rec:15,tec:8},
+ sets:[
+  mkS('AQUECIMENTO','aq',1600,
+`8×200  AQ  i:15"  ·  4×BB  4×Normal
+  1ª  L TUBO
+  2ª  EST TEC N
+  3ª  C — 25 SUB · 25 TEC · 50 N
+  4ª  M — 50 PR · 25 TEC · 25 N`),
+  mkS('PRÉ-PRINCIPAL','pre',600,
+`4×150  PR  A1  i:15"`),
+  mkS('PRINCIPAL','main',3400,
+`6×100  L  A1  i:10"
+  [3× COPOS BB PALAS | 3× PALAS PB]
+  AMPLITUDE C/ ACEL COXA
+
+1×
+  1200  A1
+    [200 L · 200 EST · 200 L · 200 E1 · 200 L · 200 E1]
+    ⚑ cada ciclo de BR fazer 4 a 6 PR
+  800  A1  [400 EST · 400 EE]
+  1000  A1  BB TUBO
+    [200 L · 50 PR FORTE M · 200 L · 50 PR L FORTE]
+  i:45"`),
+  mkS('RETORNO À CALMA','rc',200,'200 CALMO EE'),
+]},
+
+{id:2,week:1,date:'Sex 17 Abr',period:'PM',title:'Adaptação',type:'adap',typeLabel:'ADAPTAÇÃO',
+ vol:6000,dur:136,stress:85,zones:{a1:55,a2:25,a3:0,vel:7,rec:10,tec:3},
+ sets:[
+  mkS('AQUECIMENTO','aq',1200,
+`1×
+  300  L AQ  BB TUBO
+  200  EST AQ BB  [25 PR · 25 TEC]
+  100  M AQ BB  [25 PR · 25 N]
+  100  C AQ  [SUB — N]
+  200  EST AQ
+  300  L AQ
+  i:15"`),
+  mkS('PRINCIPAL','main',4400,
+`3×
+  1200  L  A1 A2  PROG 1-3 CD 400  i:45"
+    1ª  N
+    2ª  PALAS
+    3ª  BB`),
+  mkS('VELOCIDADE','vel',400,
+`8×
+  50  PR FORTE C/ PLACA
+  50  NC EE
+  SAIR 2:00  [4×N · 4×BB]`),
+  mkS('RETORNO À CALMA','rc',400,'400 CALMO EE'),
+]},
+
+{id:3,week:1,date:'Sáb 18 Abr',period:'AM',title:'Adaptação',type:'adap',typeLabel:'ADAPTAÇÃO',
+ vol:6000,dur:91,stress:144,zones:{a1:45,a2:30,a3:15,vel:0,rec:5,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',1400,
+`800  L AQ BB TUBO
+  [400 N | 400 — 25 BR SUB + 25 BR EXT + 25 ACEL COXA + 25 ACEL VIRAGEM]
+
+12×50  EST AQ BB  i:10"
+  3×M — 25 PR V/D + 25 N
+  3×C — 25 SUB 25 N
+  3×L — RESP 1:5
+  3×B — S/BB · 25 2PR 1BR + 25 N`),
+  mkS('PRÉ-PRINCIPAL','pre',400,
+`8×50  BB  i:1'
+  SUB MAIS LONGE POSSÍVEL — VEL LENTA`),
+  mkS('PRINCIPAL','main',4000,
+`10×400  SAIR 5:10
+  3×  A1 PALAS
+  3×  A1 A2
+  3×  A1 BB
+  1×  PR FORTE`),
+  mkS('RETORNO À CALMA','rc',200,'200 CALMO EE'),
+]},
+
+{id:4,week:1,date:'Sáb 18 Abr',period:'PM',title:'Adaptação',type:'adap',typeLabel:'ADAPTAÇÃO',
+ vol:5500,dur:55,stress:106,zones:{a1:60,a2:20,a3:0,vel:5,rec:10,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',1000,'1000  A ESCOLHA  MATERIAL ESCOLHA'),
+  mkS('PRINCIPAL','main',4200,
+`1×
+  2×1500  L  A1 A2  PROG CD 500  S/ MATERIAL
+    ⚑ ex.: 1:20-1:18-1:16 | 1:18-1:16-1:14
+  1000  L BB CALMO
+    ⚑ ao apito SP até próximo apito — 8 a 10"`),
+  mkS('VELOCIDADE','vel',200,
+`4×50  PR  L/E1  1×MÁX · 1×CALMO EE  SAIR 1:00`),
+  mkS('RETORNO À CALMA','rc',300,'300 CALMO EE'),
+]},
+
+{id:5,week:1,date:'Seg 20 Abr',period:'AM',title:'A1 Extensivo',type:'a1',typeLabel:'A1 EXT',
+ vol:7800,dur:130,stress:92,zones:{a1:70,a2:10,a3:5,vel:0,rec:10,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',3000,
+`3×
+  500  L AQ BB
+    1ª  TUBO
+    2ª  25 BR SUB · 25 BR EXT · 50 N
+    3ª  S/BB · RESP 50 1:3 · 50 1:5
+  300  EST AQ
+    1ª  PR BB
+    2ª  50 TEC · 25 N BB
+    3ª  N S/BB
+  2×100  E1 AQ
+    1ª  BB PARAQUEDAS · 75 TEC · 25 ACEL
+    2ª  BB COPOS · 75 TEC · 25 ACEL
+    3ª  S/MAT · 75 TEC · 25 ACEL`),
+  mkS('PRÉ-PRINCIPAL','pre',800,
+`8×100  L/E1  1:30  PROG 1-4
+  PALAS PEQ PB — 5 a 8 PALAS GRANDES`),
+  mkS('PRINCIPAL','main',3200,
+`4×800  L  A1 A2  PROG 1-4 + NEG  10:30
+  2×N · 1×PALAS · 1×BB`),
+  mkS('PRÉ-RETORNO','pre',400,
+`4×100  PR  L/E1  BB COPOS  2:00
+  1ª  25 SP · 75 N
+  2ª  50 SP · 50 N
+  3ª  75 SP · 25 N
+  4ª  100 SP`),
+  mkS('RETORNO À CALMA','rc',400,'400 CALMO EE'),
+]},
+
+{id:6,week:1,date:'Seg 20 Abr',period:'PM',title:'A2',type:'a2',typeLabel:'A2',
+ vol:7600,dur:133,stress:119,zones:{a1:30,a2:50,a3:5,vel:5,rec:8,tec:2},
+ sets:[
+  mkS('AQUECIMENTO','aq',2000,
+`3×400  AQ BB  [1×L | 1×EST 25 CD | 1×C]
+
+16×50  EST AQ BB  1:00
+  4×CD EST  PROG 1-4`),
+  mkS('PRÉ-PRINCIPAL','pre',900,
+`3×300  i:15"
+  1ª  75 L + 25 E1 PROG DENTRO DOS 25
+  2ª  L TUBO · 50 NC · 50 PR FORTE
+  3ª  EE`),
+  mkS('PRINCIPAL','main',3800,
+`1×
+  12×200  L  A2  2:35 / 2:40  ·  6×N · 6×PALAS  INT 1:30
+  8×100  E1  A2  1:25 BB  [KIKA e RUI 1:15]  INT 1:30
+  12×50  E1  1:00  [1×MÁX · 1×N]`),
+  mkS('RETORNO À CALMA','rc',900,
+`3×300  CALMO BB
+  1×C · 1×L · 1×EE`),
+]},
+
+{id:7,week:1,date:'Ter 21 Abr',period:'AM',title:'A1 Extensivo',type:'a1',typeLabel:'A1 EXT',
+ vol:7900,dur:157,stress:97,zones:{a1:68,a2:10,a3:8,vel:0,rec:10,tec:4},
+ sets:[
+  mkS('AQUECIMENTO','aq',2700,
+`800  L AQ  MATERIAL ESCOLHA
+
+4×150  EST AQ BB  [1×CD EXT]
+  50 PR · 50 TEC · 50 N
+
+500  AQ BB PALAS COPOS  (100 L · 100 E1)
+  50 TEC · 50 N
+
+16×50  EST AQ  1:00  ·  4×CD EST
+  1ª  15 SP SUB + 2BR + 35 SUAVE EE
+  2ª  25 TEC · 25 N
+  3ª  PROG
+  4ª  N`),
+  mkS('PRÉ-PRINCIPAL','pre',900,
+`4×
+  100  PR L  A2  1:50
+  2×50  PR L/E1  A3  1:00`),
+  mkS('PRINCIPAL','main',3700,
+`100  CALMO / WC
+
+3×
+  1200  L  A1 A2  i:45"
+  1ª  L A1 PULSO BAIXO
+  2ª  BB [300 L RESP 1:4 + 300 EST + 300 L RESP 1:5 + 300 EST]
+  3ª  L A1 A2 PALAS  (?OMBROS?)  PROG 1-3 + REG 4-6`),
+  mkS('RETORNO À CALMA','rc',600,
+`300  CALMO BB EE
+2×50  SUB LENTO BB
+300  CALMO PR EE BB`),
+]},
+
+{id:8,week:1,date:'Ter 21 Abr',period:'PM',title:'Velocidade',type:'vel',typeLabel:'VEL',
+ vol:5225,dur:70,stress:48,zones:{a1:50,a2:0,a3:0,vel:30,rec:20,tec:0},
+ sets:[
+  mkS('AQUECIMENTO','aq',2600,
+`1×
+  2600  AQ — TEM QUE TER  12×50 PROG 1-6 REG 6-12  BB  1:15`),
+  mkS('VELOCIDADE','vel',1150,
+`4×
+  50  SP  INT 3'/4'
+    INICIA 5m ATÉ PAREDE + PAREDE ATÉ 10 + 10 ATÉ 5 + 5 ATÉ 25
+    ÚLTIMA  2×NC + 2×SUB
+
+400  CALMO EE
+
+4×
+  50  L SP T-SHIRT  3:00
+    PARTIDA + SP ATÉ 15 + 15 ATÉ PAREDE
+    SUBIR PAREDE E ENTREGAR T-SHIRT AO COLEGA — ESTAFETAS
+
+400  CALMO EE
+
+1×
+  3×50  SP NC  3:00
+    ESTAFETA — UM AGARRA PÉS E BATE PR · O OUTRO FAZ BR
+    AOS 25 TROCA`),
+  mkS('PRÉ-RETORNO','pre',175,
+`1×
+  100  E1 SP BB
+  50  E1 SP  2:30
+  25  E1 SP  1:30`),
+  mkS('RETORNO À CALMA','rc',800,'800 CALMO EE'),
+]},
+
+{id:9,week:1,date:'Qua 22 Abr',period:'AM',title:'A3',type:'a3',typeLabel:'A3',
+ vol:5900,dur:107,stress:87,zones:{a1:25,a2:15,a3:35,vel:10,rec:10,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',1400,
+`1×
+  400  L AQ BB TUBO
+  2×200  EST AQ BB  [1×PR TEC | 1×TEC N]
+  400  L AQ S/BB  RESP 1:2 · 1:3 · 1:4 · 1:5
+  4×50  E1  1:00  [1×PR TEC · 1×TEC ACEL]`),
+  mkS('PRÉ-PRINCIPAL','pre',1000,
+`3×300  L  A1 A2 BB PALAS  PROG 1-3 + NEG  4:00`),
+  mkS('PRINCIPAL','main',2200,
+`100  CALMO EE / WC
+
+4×
+  3×100  A3  2:00
+  200  CALMO EE INT`),
+  mkS('PRÉ-RETORNO','pre',900,
+`300  CALMO EE  MATERIAL ESCOLHA
+8×50  PR E1  MÁX  1:30
+200  CALMO EE NC BB`),
+  mkS('RETORNO À CALMA','rc',400,
+`4×100  L BB  REG 1-4  1:30
+200  CALMO EE`),
+]},
+
+{id:10,week:1,date:'Qui 23 Abr',period:'AM',title:'A1 Recuperação',type:'a1',typeLabel:'A1 RECUP',
+ vol:6000,dur:120,stress:17,zones:{a1:75,a2:10,a3:0,vel:0,rec:12,tec:3},
+ sets:[
+  mkS('NOTA','note',0,'⚑ Feito pelos nadadores'),
+  mkS('AQUECIMENTO','aq',4000,
+`2×
+  800  L AQ  [1ª TUBO | 2ª BB]
+  600  EST BB AQ
+  400  C AQ  (2ª PALAS)
+  200  B AQ`),
+  mkS('PRINCIPAL','main',1600,
+`4×400  A1  ·  2×N · 2×BB  i:20"
+  [1× 100L 100C | 1× EST]`),
+  mkS('RETORNO À CALMA','rc',400,'400 PR CALMO BB'),
+]},
+
+{id:11,week:1,date:'Qui 23 Abr',period:'PM',title:'A2',type:'a2',typeLabel:'A2',
+ vol:7300,dur:130,stress:108,zones:{a1:25,a2:55,a3:5,vel:5,rec:8,tec:2},
+ sets:[
+  mkS('AQUECIMENTO','aq',2000,
+`1×
+  4×350  L AQ  i:10"  [2×TUBO | 2×N]
+  12×50  EST AQ BB  [1×CD EST | 2×CD EST | 1×CD EST]`),
+  mkS('PRÉ-PRINCIPAL','pre',800,
+`1×
+  4×100  PR L/E1  PROG 1-4  1:45 BB
+  4×100  BR L P PB  PROG 1-4  1:30`),
+  mkS('PRINCIPAL','main',3500,
+`5×
+  300  L  A2  3:50 / 4:00
+  200  L  A2  2:35 / 2:40
+  100  L  A2  1:30 / 1:20
+  2×50  E1  MÁX  1:00
+  INT 1:30
+  3×N · 2×PALAS`),
+  mkS('PRÉ-RETORNO','pre',400,
+`4×100  CALMO  i:15"
+  1×PR M 50V 50D | 1×C-B 50 CD
+
+4×
+  10+10  VIRAGENS MÁX E1`),
+  mkS('RETORNO À CALMA','rc',600,
+`3×200  CALMO BB
+  1ª  50 PR C + 50 L N
+  2ª  50 SUB · 50 C
+  3ª  PR EE`),
+]},
+
+{id:12,week:1,date:'Sex 24 Abr',period:'AM',title:'A1 Extensivo',type:'a1',typeLabel:'A1 EXT',
+ vol:7800,dur:142,stress:84,zones:{a1:65,a2:10,a3:8,vel:0,rec:12,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',2700,
+`1×
+  500  L AQ BB TUBO
+  500  L AQ BB
+    [50 BR EXT · 50 ACEL COXA · 50 PARAR 2" COT ALTO]
+  500  L AQ S/BB  RESP 1:2 · 1:3 · 1:4 · 1:5 CD 125
+
+1×
+  2×200  C AQ  [25 SUB · 50 TEC · 25 N]  i:10"
+  4×100  B AQ  i:10"
+    1×  50 BR B + PR M / 50 N
+    1×  50 2PR 1BR + 50 N
+  8×50  M BB  i:10"
+    1×  50 PR V/D
+    1×  25 TEC · 25 N`),
+  mkS('PRÉ-PRINCIPAL','pre',1500,
+`1×
+  6×150  BR  PROG 1-3 CD 2×  2:15  ⚑ tecnicamente perfeito
+    2×  COPOS PALAS
+    2×  PALAS PB
+    2×  SÓ PALAS
+  2×300  PR A1  i:20"  [1×L · 1×E1]`),
+  mkS('PRINCIPAL','main',3200,
+`4×800  L  A1  i:30"  [2×N · 2×BB]
+  ⚑ ímpares — vel A1 alterar resp | pares — neg`),
+  mkS('RETORNO À CALMA','rc',400,'400 CALMO EE'),
+]},
+
+{id:13,week:1,date:'Sex 24 Abr',period:'PM',title:'Máx/Ritmo Fato',type:'vel',typeLabel:'MÁX/RITMO',
+ vol:5100,dur:105,stress:66,zones:{a1:25,a2:10,a3:10,vel:35,rec:15,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',1800,
+`1×
+  600  L AQ BB TUBO
+  3×200  EST AQ  [1×PR BB | 1×TEC BB | 1×N]
+  600  L AQ  RESP 1:2 · 1:3 · 1:4 CD 100`),
+  mkS('PRÉ-PRINCIPAL','pre',800,
+`1×
+  4×50  E1  1:00  [25 PR · 25 TEC | 25 TEC · 25 ACEL]
+  4×100  BR L SÓ PALAS  PROG 1-4  1:30
+  4×50  L/E1  1:00  [A1 A2 A3 · 25 SP + 25 CALMO]`),
+  mkS('NOTA','note',0,'⚑ VESTIR FATO'),
+  mkS('VELOCIDADE','vel',1400,
+`4×
+  [50 MÁX + 50 CALMO]  2:30
+  ⚑ -1" que entrada prova 200
+
+300  CALMO EE
+
+3×
+  100  [50 CALMO C/ ACEL VIRAGEM + 50 MÁX]  2:30
+  ⚑ -1" que 2ºs 50 prova 200
+
+300  CALMO
+
+2×
+  150  [100 A1A2 + 50 MÁX]  3:30
+  ⚑ -1" que 3ºs 50 da prova 200
+
+300  CALMO
+
+2×
+  100  MÁX  [BB?]  5:00`),
+  mkS('RETORNO À CALMA','rc',300,
+`200  CALMO EE
+4×100  L BB  REG 1-4  1:30
+200  CALMO EE`),
+]},
+
+{id:14,week:1,date:'Sáb 25 Abr',period:'AM',title:'A1 A2',type:'a1',typeLabel:'A1 A2',
+ vol:6000,dur:118,stress:46,zones:{a1:50,a2:25,a3:0,vel:0,rec:15,tec:10},
+ sets:[
+  mkS('AQUECIMENTO','aq',1000,'1000  L AQ TUBO'),
+  mkS('PRINCIPAL','main',3000,
+`2×
+  500  L PALAS  A1
+  400  EST  A1 BB
+  300  PR  A1 BB
+  200  C  A1
+  100  B  A1
+  i:15"`),
+  mkS('PRÉ-RETORNO','pre',800,
+`8×100  L  A1 A2 BB  PROG 1-4 · 5-8  1:45`),
+  mkS('RETORNO À CALMA','rc',1200,
+`800  CALMO BB  100L · 100C
+400  PR BB CALMO`),
+]},
+
+// ══ SEMANA 2 ════════════════════════════════════════════════════════════════
+{id:15,week:2,date:'Seg 27 Abr',period:'AM',title:'A1 Extensivo',type:'a1',typeLabel:'A1 EXT',
+ vol:7800,dur:155,stress:124,zones:{a1:68,a2:10,a3:8,vel:0,rec:10,tec:4},
+ sets:[
+  mkS('AQUECIMENTO','aq',1800,
+`1×
+  600  L AQ BB
+  600  EST AQ BB  [200 TROCA 25 | 200 TROCA 50 | 200 TROCA 25]
+  600  L TUBO
+    [50 TEC — 25 BR EXT + 25 PARA 2" COT ALTO | 50 N]`),
+  mkS('PRÉ-PRINCIPAL','pre',600,
+`12×50  BB E1  1:00  [4×PARAQUEDAS | 4×COPOS | 4×N]
+  1ª  25 TEC · 25 N
+  2ª  15 SP SUB + 20 N + 15 SP
+  3ª  25 TEC · 25 N
+  4ª  25 SP · 25 CALMO EE`),
+  mkS('PRÉ-PRINCIPAL','pre',800,
+`4×
+  100  PR L  A2  1:50
+  2×50  PR L/E1  A3  1:00`),
+  mkS('PRINCIPAL','main',3700,
+`100  CALMO EE
+
+3×
+  1200  L  A1 A2  i:45"
+  1ª  L A1 PULSO BAIXO
+  2ª  BB [300 L RESP 1:4 + 300 EST + 300 L RESP 1:5 + 300 EST]
+  3ª  L A1 A2 PALAS  (?OMBROS?)  PROG 1-3 + REG 4-6`),
+  mkS('RETORNO À CALMA','rc',900,
+`400  CALMO BB EE
+2×50  SUB LENTO BB
+400  CALMO PR EE BB`),
+]},
+
+{id:16,week:2,date:'Seg 27 Abr',period:'PM',title:'A2',type:'a2',typeLabel:'A2',
+ vol:7600,dur:124,stress:135,zones:{a1:25,a2:55,a3:5,vel:5,rec:8,tec:2},
+ sets:[
+  mkS('AQUECIMENTO','aq',1800,
+`1×
+  600  L AQ BB TUBO  i:15"
+  600  EST AQ BB  [150 CD]  [50 PR · 50 TEC · 50]  i:15"
+  6×100  EST  i:10"`),
+  mkS('PRÉ-PRINCIPAL','pre',1000,
+`1×
+  4×150  PR L  A2 BB  2:30
+  4×100  L PALAS PB  PROG 1-4  1:30`),
+  mkS('PRINCIPAL','main',4000,
+`1×
+  5×400  L  A2  5:00 / 5:20  ·  3×N · 2×PALAS
+  100  CALMO EE  INT 2:30
+  5×200  L  A2  2:30 / 2:40  ·  2×N · 3×PALAS
+  100  CALMO EE  INT 2:30
+  8×100  E1 BB  A2  1:15(L) / 1:25(C)`),
+  mkS('RETORNO À CALMA','rc',800,
+`4×200  CALMO BB
+  1×E2 | 1×L TEC N | 1×50 PR M 50 C | 1×EE`),
+]},
+
+{id:17,week:2,date:'Ter 28 Abr',period:'AM',title:'A3',type:'a3',typeLabel:'A3',
+ vol:8100,dur:143,stress:139,zones:{a1:20,a2:15,a3:40,vel:10,rec:10,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',1400,
+`1×
+  400  L AQ BB TUBO
+  2×200  EST AQ BB  [1×PR TEC | 1×TEC N]
+  400  L AQ S/BB  RESP 1:2 · 1:3 · 1:4 · 1:5
+  4×50  E1  1:00  [1×PR TEC · 1×TEC ACEL]`),
+  mkS('PRÉ-PRINCIPAL','pre',900,
+`3×300  L  A1 A2 BB PALAS  PROG 1-3 + NEG  4:00`),
+  mkS('PRINCIPAL','main',3200,
+`100  CALMO EE / WC
+
+4×
+  3×100  A3  2:00
+  200  CALMO EE INT
+
+⚑ RUI:
+2×
+  8×100  L  A3  1:30
+  300  CALMO EE INT`),
+  mkS('PRÉ-RETORNO','pre',1000,
+`300  CALMO EE  MATERIAL ESCOLHA
+8×50  PR E1  MÁX  1:30
+200  CALMO EE NC BB`),
+  mkS('RETORNO À CALMA','rc',600,
+`4×100  L BB  REG 1-4  1:30
+200  CALMO EE`),
+]},
+
+{id:18,week:2,date:'Ter 28 Abr',period:'PM',title:'Misto Anaeróbio',type:'misto',typeLabel:'MISTO ANEAR',
+ vol:6800,dur:136,stress:83,zones:{a1:30,a2:30,a3:5,vel:20,rec:12,tec:3},
+ sets:[
+  mkS('AQUECIMENTO','aq',2800,
+`2×
+  800  AQ BB
+  2×200  EST AQ  (1×INV · 1×N)
+  4×50  EE  1:45
+    1×  15 SP · 35 CALMO
+    1×  15 N · 20 SP · 15 N
+    1×  30 N · 20 SP
+    1×  25 SP · 25 N
+    1ª VOLTA COPOS E PALAS | 2ª VOLTA BB`),
+  mkS('PRINCIPAL','main',2800,
+`1×
+  200  L A2 PALAS  2:40
+  16×50  L  0:50  [3×A1 | 1×MÁX]
+  INT 1:00
+  200  L A2 PALAS  2:35
+  12×50  L  0:55  [2×A1 · 1×MÁX]
+  INT 1:00
+  200  L A2 PALAS  2:30
+  8×50  L  1:00  [1×A1 · 1×MÁX]
+  INT 1:00
+  200  L A2 PALAS  2:35
+  4×50  MÁX L  1:15`),
+  mkS('RETORNO À CALMA','rc',1200,
+`1200  CALMO
+  [400 EE | 400 EST INV | 400 C]`),
+]},
+
+{id:19,week:2,date:'Qua 29 Abr',period:'AM',title:'MPL — Máx Provas Longas',type:'mpl',typeLabel:'MPL',
+ vol:3700,dur:100,stress:56,zones:{a1:30,a2:10,a3:0,vel:40,rec:15,tec:5},
+ sets:[
+  mkS('NOTA','note',0,'⚑ AQUECIMENTO PROVA'),
+  mkS('AQUECIMENTO','aq',2000,
+`600  L AQ BB TUBO
+4×100  EST AQ  i:10"
+8×50  [PR TEC | TEC ACEL]
+4×100  L PALAS  PROG 1-4  1:30
+4×50  L  1:00  [A1 A2 A3 · 25 SP · 25 N]`),
+  mkS('NOTA','note',0,'⚑ VESTIR FATO'),
+  mkS('VELOCIDADE','vel',700,
+`7×100  MÁX  6:00`),
+  mkS('RETORNO À CALMA','rc',1000,'1000  CALMO EE  MATERIAL ESCOLHA'),
+]},
+
+{id:20,week:2,date:'Qui 30 Abr',period:'AM',title:'A1',type:'a1',typeLabel:'A1',
+ vol:6000,dur:120,stress:87,zones:{a1:72,a2:10,a3:0,vel:0,rec:12,tec:6},
+ sets:[
+  mkS('NOTA','note',0,'⚑ feito nadadores'),
+  mkS('PRINCIPAL','main',6000,
+`1×
+  1000  L BB TUBO  AQ
+  600  C/EST  A1
+  500  PR BB  A1
+  400  L PALAS  A1
+  300  C  A1
+  200  EE
+
+1×
+  10×100  L BB  PROG 1-5 REG 6-10  A1
+  600  C/EST  A1
+  500  PR BB  A1
+  400  L PALAS  A1
+  300  C  A1
+  200  EE`),
+]},
+
+{id:21,week:2,date:'Qui 30 Abr',period:'PM',title:'A2',type:'a2',typeLabel:'A2',
+ vol:7600,dur:122,stress:142,zones:{a1:20,a2:60,a3:5,vel:5,rec:8,tec:2},
+ sets:[
+  mkS('AQUECIMENTO','aq',1500,
+`1×
+  500  L AQ BB TUBO  i:15"
+  500  EST AQ BB  [125 CD]  [50 PR · 50 TEC · 25 N]  i:15"
+  5×100  EST  i:10"`),
+  mkS('PRÉ-PRINCIPAL','pre',800,
+`1×
+  4×100  PR L  A2 BB  1:40
+  4×100  L PALAS PB  PROG 1-4  1:30`),
+  mkS('PRINCIPAL','main',4500,
+`3×
+  400  L  A2  4:50 / 5:00 / 5:10  (3ª VOLTA PALAS)
+  2×200  L  A2  2:20 / 2:25 / 2:30  (3ª VOLTA PALAS)
+  4×100  E1  A2 BB  (L 1:15) / 1:20
+  4×50  E1  A2  0:50(C) / 0:45(L)
+  INT 2:00 (100 CALMO EE)
+  1ª DESCE | 2ª SOBE | 3ª DESCE`),
+  mkS('RETORNO À CALMA','rc',800,'800  CALMO EE  MATERIAL ESCOLHA'),
+]},
+
+{id:22,week:2,date:'Sex 1 Mai',period:'AM',title:'A3',type:'a3',typeLabel:'A3',
+ vol:6800,dur:111,stress:126,zones:{a1:20,a2:15,a3:42,vel:8,rec:10,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',1400,
+`1×
+  400  L AQ BB TUBO
+  2×200  EST AQ BB  [1×PR TEC | 1×TEC N]
+  400  L AQ S/BB  RESP 1:2 · 1:3 · 1:4 · 1:5
+  4×50  E1  1:00  [1×PR TEC · 1×TEC ACEL]`),
+  mkS('PRÉ-PRINCIPAL','pre',900,
+`3×300  L  A1 A2 BB PALAS  PROG 1-3 + NEG  4:00`),
+  mkS('PRINCIPAL','main',2800,
+`100  CALMO EE / WC
+
+3×
+  4×100  A3  1ª 1:45 · 2ª 1:50 · 3ª 1:55
+  200  CALMO EE INT
+
+⚑ RUI:
+2×
+  10×100  L  A3  1:30
+  300  CALMO EE INT`),
+  mkS('RETORNO À CALMA','rc',1700,
+`300  CALMO EE  MATERIAL ESCOLHA
+8×50  PR E1  MÁX  1:30  ⚑ nota: inclui PR E1 MÁX`),
+]},
+
+{id:23,week:2,date:'Sex 1 Mai',period:'PM',title:'A1 Recuperação',type:'a1',typeLabel:'A1 RECUP',
+ vol:6000,dur:120,stress:197,zones:{a1:72,a2:10,a3:0,vel:0,rec:15,tec:3},
+ sets:[
+  mkS('NOTA','note',0,'⚑ Feito por nadadores. Treino de recuperação — de manhã estavam mortos.'),
+  mkS('PRINCIPAL','main',5600,
+`2×
+  800  L TUBO  (2ª C/BB)
+  600  EST  (C/BB)
+  400  C  (2ª PALAS)
+  200  PERNAS BB
+
+4×400  [1× 100CR/100CT | 1× C/EST]  (2ª C/BB)`),
+  mkS('RETORNO À CALMA','rc',400,'400  PERNAS'),
+]},
+
+{id:24,week:2,date:'Sáb 2 Mai',period:'AM',title:'A1 Velocidade',type:'a1',typeLabel:'A1 VEL',
+ vol:6125,dur:130,stress:106,zones:{a1:55,a2:5,a3:0,vel:20,rec:15,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',2450,
+`3×300  L AQ
+  1ª  N
+  2ª  25 TEC · 25 N
+  3ª  50 N · 25 PR FORTE TUBO
+
+800  EST AQ  [400 CD 25 | 400 TROCA 50]
+
+3×50  VEL  2:30  [SUICÍDIOS]
+
+3×200  BB  i:10"
+  1ª  50 L · 50 EE
+  2ª  25 L · 75 EE
+  3ª  100 L · 100 EE`),
+  mkS('PRÉ-PRINCIPAL','pre',75,
+`3×25  SP E1  1:30`),
+  mkS('PRINCIPAL','main',2400,
+`1×
+  900  L A1  T-SHIRT + PALAS  i:15"
+  700  L  SAPATINHOS A1  i:15"
+    [50 NC + 50 PR PROG]
+  500  E1 BB  [25 FORTE + 75 CALMO EE]
+  300  E1 PR A1  PROG CD 100`),
+  mkS('RETORNO À CALMA','rc',1200,'1200  EE  MATERIAL ESCOLHA'),
+]},
+
+// ══ SEMANA 3 ════════════════════════════════════════════════════════════════
+{id:25,week:3,date:'Dom 3 Mai',period:'AM',title:'A1 Extensivo',type:'a1',typeLabel:'A1 EXT',
+ vol:7600,dur:155,stress:75,zones:{a1:68,a2:10,a3:5,vel:0,rec:12,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',3000,
+`3×
+  500  L AQ BB
+    1ª  TUBO
+    2ª  25 BR SUB · 25 BR EXT · 50 N
+    3ª  S/BB · RESP 50 1:3 · 50 1:5
+  300  EST AQ
+    1ª  PR BB
+    2ª  50 TEC · 25 N BB
+    3ª  N S/BB
+  2×100  E1 AQ
+    1ª  BB PARAQUEDAS · 25 TEC · 25 N — C/ ACEL VIRAGEM
+    2ª  BB COPOS · 50 TEC · 50 N · C/ ACEL VIRAGEM
+    3ª  S/MAT · 50 TEC · 50 ACEL VIRAGEM`),
+  mkS('PRÉ-PRINCIPAL','pre',800,
+`8×100  PR L/E1  PROG 1-4 · 5-8  2:00`),
+  mkS('PRINCIPAL','main',3000,
+`3×
+  1000  L  A1 A2  i:45"
+  1ª  NEG
+  2ª  PALAS · RESPIRA 1:5 · 1:2 · 1:5 · 1:2 · 1:5  A CADA DUZENTOS
+  3ª  BB NEG`),
+  mkS('RETORNO À CALMA','rc',800,
+`8×100  BB CALMO  i:10"
+  ÍMP — PR M 50V 50D | PARES — C 25 SUB 75 N`),
+]},
+
+{id:26,week:3,date:'Dom 3 Mai',period:'PM',title:'Ritmo Fato',type:'vel',typeLabel:'RITMO FATO',
+ vol:5200,dur:106,stress:105,zones:{a1:35,a2:10,a3:10,vel:30,rec:12,tec:3},
+ sets:[
+  mkS('NOTA','note',0,'⚑ AQUECIMENTO PROVA 2000'),
+  mkS('AQUECIMENTO','aq',2000,'2000  AQ PROVA'),
+  mkS('NOTA','note',0,'⚑ KIKA: protocolo individual'),
+  mkS('PRINCIPAL','main',1400,
+`2×
+  4×100  RITMO  1:30  ·  1ª BLOCO
+  300  CALMO EE  INT (10 MIN NO MÍNIMO)`),
+  mkS('PRÉ-RETORNO','pre',800,
+`400  CALMO EE
+
+1×
+  8×50  RITMO  0:45  ·  1ª BLOCO`),
+  mkS('RETORNO À CALMA','rc',1000,'1000  CALMO EE'),
+]},
+
+{id:27,week:3,date:'Seg 4 Mai',period:'AM',title:'Espanhola',type:'misto',typeLabel:'ESPANHOLA',
+ vol:7500,dur:141,stress:90,zones:{a1:35,a2:25,a3:15,vel:15,rec:8,tec:2},
+ sets:[
+  mkS('AQUECIMENTO','aq',2700,
+`3×
+  400  L AQ BB
+    1ª  TUBO
+    2ª  RESP 1:2 · 1:3 · 1:4 · 1:5
+    3ª  75 N + 25 ACEL
+  300  EST AQ
+    1ª  PR BB
+    2ª  BB · 50 TEC · 25 N
+    3ª  S/BB · TROCA 25 OU 50 OU 75
+  200  C AQ
+    1ª  BB · 25 SUB · 75 N
+    2ª  BB · 50 TEC · 50 N
+    3ª  S/BB N`),
+  mkS('PRÉ-PRINCIPAL','pre',600,
+`1×
+  4×100  BR L PALAS PB  PROG 1-4  1:30
+  4×50  L  1:00  [A1 A1 A2 A3]`),
+  mkS('PRINCIPAL','main',3000,
+`2×
+  50  MÁX E1  1:00
+  3×50  A3  1:00  INT 30"
+  2×200  L A2  2:20 / 2:25 / 2:30  INT 30"
+  4×100  L/E1  A3  1:45  INT 30"
+  4×50  MÁX E1  1:15 BB
+  300  CALMO EE  INT
+  ⚑ 2ª volta A2 com PALAS`),
+  mkS('RETORNO À CALMA','rc',1200,
+`3×400  CALMO EE  MATERIAL A ESCOLHA`),
+]},
+
+{id:28,week:3,date:'Seg 4 Mai',period:'PM',title:'Misto Aeróbio',type:'misto',typeLabel:'MISTO AER',
+ vol:6400,dur:128,stress:72,zones:{a1:45,a2:25,a3:5,vel:10,rec:12,tec:3},
+ sets:[
+  mkS('AQUECIMENTO','aq',2400,
+`1×
+  4×300  AQ  ·  1ª L | 2ª EST INV | 3ª C | 4ª 50 B PR M + 50 B N
+  4×200  AQ  ·  1ª EE | 2ª EST 50 CD | 3ª EE | 4ª EST 50 CD
+  8×50  E1  A1 A2  PROG 1-4 · 5-8`),
+  mkS('PRINCIPAL','main',3200,
+`1×
+  4×300  L A1 A2 PALAS  i:10"  PROG 1-4
+  4×50  M  1:00  [1×MÁX · 1×N]
+  4×200  L A1 A2 BB  i:10"  PROG 1-4
+  4×50  C  1:00  [1×MÁX · 1×N]
+  4×100  L A1 A2  PROG 1-4  i:10"
+  4×50  B  1:00  [1×MÁX · 1×N]
+  4×50  PR L  MÁX  1:00`),
+  mkS('RETORNO À CALMA','rc',800,
+`800  CALMO EE  ⚑ tem que ter 4×50 SUB`),
+]},
+
+{id:29,week:3,date:'Ter 5 Mai',period:'AM',title:'TL Fato',type:'tl',typeLabel:'TL FATO',
+ vol:5000,dur:107,stress:112,zones:{a1:35,a2:5,a3:0,vel:40,rec:15,tec:5},
+ sets:[
+  mkS('NOTA','note',0,'⚑ AQ PROVA 2000'),
+  mkS('AQUECIMENTO','aq',2000,'2000  AQ PROVA'),
+  mkS('NOTA','note',0,'⚑ VESTIR FATO'),
+  mkS('VELOCIDADE','vel',2200,
+`1×
+  16×50  TL E1  1:30  ·  1ª DO BLOCO · 1ª BAIXO
+  400  CALMO EE  INT (5')
+  8×50  TL E1  1:00  ·  1ª BLOCO · RESTO BAIXO
+  400  CALMO EE  INT (5')
+  4×50  TL E1  0:50  ·  1ª BLOCO`),
+  mkS('RETORNO À CALMA','rc',800,'800  CALMO EE'),
+]},
+
+{id:30,week:3,date:'Qua 6 Mai',period:'AM',title:'A1 Extensivo',type:'a1',typeLabel:'A1 EXT',
+ vol:6500,dur:130,stress:82,zones:{a1:75,a2:8,a3:0,vel:0,rec:12,tec:5},
+ sets:[
+  mkS('PRINCIPAL','main',6500,
+`2×
+  1000  L A1  BB
+  600  A1 C/EST
+  500  L A1 PALAS
+  400  PR A1 EE BB
+  300  C A1
+  200  EE A1
+
+500  PR BB`),
+]},
+
+{id:31,week:3,date:'Qua 6 Mai',period:'PM',title:'Ritmo Fato',type:'vel',typeLabel:'RITMO FATO',
+ vol:5200,dur:106,stress:105,zones:{a1:35,a2:10,a3:10,vel:30,rec:12,tec:3},
+ sets:[
+  mkS('NOTA','note',0,'⚑ AQUECIMENTO PROVA 2000'),
+  mkS('AQUECIMENTO','aq',2000,'2000  AQ PROVA'),
+  mkS('NOTA','note',0,'⚑ KIKA: protocolo individual'),
+  mkS('PRINCIPAL','main',1400,
+`2×
+  4×100  RITMO  1:30  ·  1ª BLOCO
+  300  CALMO EE  INT (10 MIN NO MÍNIMO)`),
+  mkS('PRÉ-RETORNO','pre',800,
+`400  CALMO EE
+
+1×
+  8×50  RITMO  0:45  ·  1ª BLOCO`),
+  mkS('RETORNO À CALMA','rc',1000,'1000  CALMO EE'),
+]},
+
+{id:32,week:3,date:'Qui 7 Mai',period:'AM',title:'A2',type:'a2',typeLabel:'A2',
+ vol:7100,dur:111,stress:127,zones:{a1:20,a2:62,a3:5,vel:5,rec:6,tec:2},
+ sets:[
+  mkS('AQUECIMENTO','aq',2500,
+`1×
+  700  L AQ
+  6×50  PR L  0:55  [1 FORTE · 1 SUAVE]
+  4×150  A1  2:10  [MCB — CBL — BLM]
+  3×200  EST A1  PROG 1-3
+  6×50  E1  PROG 1-3 · 4-6  1:00`),
+  mkS('PRINCIPAL','main',4300,
+`1×
+  10×200  L  A2  2:30  [RUI · RICARDO  2:25]  INT 1:30
+  18×100  E1  A2  1:15 BB  (CAMILA 1:20)  INT 1:30
+  10×50  A2 E1  0:45  (CAMILA 0:50)`),
+  mkS('RETORNO À CALMA','rc',300,'300  CALMO EE'),
+]},
+
+{id:33,week:3,date:'Qui 7 Mai',period:'PM',title:'Misto Aeróbio',type:'misto',typeLabel:'MISTO AER',
+ vol:6500,dur:113,stress:107,zones:{a1:35,a2:30,a3:5,vel:10,rec:15,tec:5},
+ sets:[
+  mkS('AQUECIMENTO','aq',2000,
+`1×
+  300  L AQ BB
+  400  EST AQ BB
+  600  AQ  [75 L · 25 EST DIF L]  BB
+  400  EST AQ
+  300  L`),
+  mkS('PRÉ-PRINCIPAL','pre',500,
+`10×50  PR BB  A1 A2 COPOS  PROG CD 3× + ÚLTIMA FORTE`),
+  mkS('PRINCIPAL','main',3400,
+`1×
+  2×400  L  A1 A2  5:15
+  4×50  E1  (15 SP · 35 CALMO)  1:00
+  2×400  L  A1 A2 PALAS  5:15
+  4×50  E1  (15 SUAVE + 20 SP + 15 SUAVE)  1:00
+  2×400  L  A1 A2  5:15 BB
+  4×50  E1  1:00  (40 SUAVE + 10 SP VIRAGEM) BB
+  400  L  A1 A2`),
+  mkS('RETORNO À CALMA','rc',600,'600  EE  MATERIAL ESCOLHA  CALMO'),
+]},
+
+{id:34,week:3,date:'Sex 8 Mai',period:'AM',title:'A1',type:'a1',typeLabel:'A1',
+ vol:3000,dur:60,stress:0,zones:{a1:70,a2:10,a3:0,vel:0,rec:15,tec:5},
+ sets:[
+  mkS('PRINCIPAL','main',3000,
+`3000  A ROLAR
+⚑ Feito pelos nadadores`),
+]},
+];
+
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+const typeClass={adap:'adap',a1:'a1',a2:'a2',a3:'a3',vel:'vel',misto:'misto',mpl:'mpl',tl:'tl',rec:'rec'};
+const zoneColors={a1:'#3BA3D0',a2:'#1A7A4A',a3:'#E8B020',vel:'#E8501A',rec:'#9B59B6',tec:'#5A7A9A'};
+const setTypeClass={aq:'sl-aq',pre:'sl-pre',main:'sl-main',vel:'sl-vel',rc:'sl-rc',note:'sl-note'};
+const setTypeLabel={aq:'Aquecimento',pre:'Pré-Principal',main:'Principal',vel:'Velocidade',rc:'Retorno à Calma',note:'Nota'};
+
+function highlight(txt){
+  // Escape HTML first
+  txt=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // Repetitions: number×number or number×word
+  txt=txt.replace(/(\d+[×xX]\d*)/g,'<span class="r">$1</span>');
+  // Zones
+  txt=txt.replace(/\b(A1|A2|A3|MÁX|MAX|SP|SUB|TL|MPL)\b/g,'<span class="z">$1</span>');
+  // Materials
+  txt=txt.replace(/\b(BB|PALAS|PB|TUBO|COPOS|PARAQUEDAS|SAPATINHOS|T-SHIRT|FATO|PLACA)\b/g,'<span class="m">$1</span>');
+  // Intervals / timings
+  txt=txt.replace(/(\d+:\d+"|i:\d+"?|SAIR \d+:\d+|INT[\s\d:'"]+)/g,'<span class="i">$1</span>');
+  // Notes
+  txt=txt.replace(/(⚑[^\n]*)/g,'<span class="n">$1</span>');
+  return txt;
+}
+
+function stressColor(s){
+  if(s===0)return'#5A7A9A';
+  if(s<60)return'#3BA3D0';
+  if(s<100)return'#1A7A4A';
+  if(s<140)return'#E8B020';
+  return'#E8501A';
+}
+
+function renderCard(s){
+  const stressMax=200;
+  const stressPct=Math.min(100,(s.stress/stressMax)*100);
+  const stressCol=stressColor(s.stress);
+
+  let zonesHtml='';
+  for(const[k,pct] of Object.entries(s.zones)){
+    if(pct>0){
+      zonesHtml+=`<div class="zone-row">
+        <div class="zone-label">${k.toUpperCase()}</div>
+        <div class="zone-bar-track"><div class="zone-bar-fill" style="width:${pct}%;background:${zoneColors[k]}"></div></div>
+        <div class="zone-pct">${pct}%</div>
+      </div>`;
+    }
+  }
+
+  let setsHtml='';
+  for(const set of s.sets){
+    const tc=setTypeClass[set.t]||'sl-note';
+    const tl=set.l||setTypeLabel[set.t]||set.t;
+    const volStr=set.v>0?`<span class="set-vol">${(set.v/1000).toFixed(1)} km</span>`:'';
+    setsHtml+=`<div class="set-block">
+      <div class="set-header">
+        <span class="set-label ${tc}">${tl}</span>${volStr}
+      </div>
+      <div class="set-content">${highlight(set.c)}</div>
+    </div>`;
+  }
+
+  const durH=Math.floor(s.dur/60);
+  const durM=s.dur%60;
+  const durStr=durH>0?`${durH}h${durM>0?String(durM).padStart(2,'0')+'min':''}`:durM+'min';
+
+  return`<div class="session-card" data-week="${s.week}" data-id="${s.id}">
+    <div class="card-header">
+      <div class="card-session-num">Sessão ${String(s.id).padStart(2,'0')}</div>
+      <div class="card-title-block">
+        <div class="card-title">${s.period === 'AM' ? '🌅' : '🌆'} ${s.title}</div>
+        <div class="card-date">${s.date} · ${s.period}</div>
+      </div>
+      <span class="card-type-badge type-${typeClass[s.type]||'misto'}">${s.typeLabel}</span>
+    </div>
+    <div class="card-metrics">
+      <div class="card-metric"><div class="card-metric-val">${(s.vol/1000).toFixed(s.vol%1000===0?0:1)}</div><div class="card-metric-lbl">km</div></div>
+      <div class="card-metric"><div class="card-metric-val">${durStr}</div><div class="card-metric-lbl">Duração</div></div>
+      <div class="card-metric"><div class="card-metric-val">${s.stress}</div><div class="card-metric-lbl">Stress</div></div>
+    </div>
+    <div class="stress-bar-wrap">
+      <div class="stress-bar-label"><span>CARGA</span><span>${s.stress}/200</span></div>
+      <div class="stress-bar-track"><div class="stress-bar-fill" style="width:${stressPct}%;background:${stressCol}"></div></div>
+    </div>
+    <div class="card-zones">${zonesHtml}</div>
+    <button class="card-expand-btn" onclick="toggleSession(${s.id})">▼ VER PLANO COMPLETO</button>
+    <div class="session-full-content" id="sfull-${s.id}">${setsHtml}</div>
+  </div>`;
+}
+
+function toggleSession(id){
+  const el=document.getElementById('sfull-'+id);
+  const btn=el.previousElementSibling;
+  el.classList.toggle('visible');
+  btn.textContent=el.classList.contains('visible')?'▲ FECHAR PLANO':'▼ VER PLANO COMPLETO';
+}
+
+let activeWeek='all';
+function filterSessions(week){
+  activeWeek=week;
+  document.querySelectorAll('.week-tab').forEach(t=>t.classList.toggle('active',t.dataset.week===week));
+  const grid=document.getElementById('sessionsGrid');
+  grid.innerHTML='';
+  const filtered=week==='all'?sessions:sessions.filter(s=>s.week===parseInt(week));
+  grid.innerHTML=filtered.map(renderCard).join('');
+}
+
+// ─── SUMMARY TABLE ───────────────────────────────────────────────────────────
+function buildSummary(){
+  const weeks=[
+    {label:'Semana 1',sub:'17–25 Abr',sessions:sessions.filter(s=>s.week===1)},
+    {label:'Semana 2',sub:'27 Abr–2 Mai',sessions:sessions.filter(s=>s.week===2)},
+    {label:'Semana 3',sub:'3–8 Mai',sessions:sessions.filter(s=>s.week===3)},
+  ];
+  const tbl=document.getElementById('summaryTable');
+  let html=`<thead><tr>
+    <th>Microciclo</th><th>Sessões</th><th>Volume Total</th><th>Vol/Sessão</th>
+    <th>Duração</th><th>Stress Total</th><th>Stress Médio</th>
+    <th>A1</th><th>A2</th><th>A3</th><th>VEL</th><th>REC</th>
+  </tr></thead><tbody>`;
+
+  let totSes=0,totVol=0,totDur=0,totStr=0;
+
+  for(const w of weeks){
+    const n=w.sessions.length;
+    const vol=w.sessions.reduce((a,s)=>a+s.vol,0);
+    const dur=w.sessions.reduce((a,s)=>a+s.dur,0);
+    const str=w.sessions.reduce((a,s)=>a+s.stress,0);
+    const avgStr=n?Math.round(str/n):0;
+    const avgVol=n?Math.round(vol/n):0;
+
+    // avg zone dist
+    const zkeys=['a1','a2','a3','vel','rec'];
+    const zAvg={};
+    for(const k of zkeys) zAvg[k]=n?Math.round(w.sessions.reduce((a,s)=>a+(s.zones[k]||0),0)/n):0;
+
+    const durH=Math.floor(dur/60),durM=dur%60;
+    const stressClass=str>1200?'stress-vhigh':str>800?'stress-high':str>400?'stress-med':'stress-low';
+
+    totSes+=n;totVol+=vol;totDur+=dur;totStr+=str;
+
+    const zbar=(k,col)=>`<div style="display:flex;align-items:center;gap:4px">
+      <div style="width:${zAvg[k]}px;max-width:60px;height:6px;background:${col};border-radius:3px;min-width:2px"></div>
+      <span>${zAvg[k]}%</span></div>`;
+
+    html+=`<tr>
+      <td><strong>${w.label}</strong><br><span style="color:#5A7A9A;font-size:10px">${w.sub}</span></td>
+      <td>${n}</td>
+      <td><span class="vol-chip">${(vol/1000).toFixed(1)} km</span></td>
+      <td>${(avgVol/1000).toFixed(1)} km</td>
+      <td>${durH}h ${durM}min</td>
+      <td><span class="stress-chip ${stressClass}">${str}</span></td>
+      <td>${avgStr}</td>
+      <td>${zbar('a1','#3BA3D0')}</td>
+      <td>${zbar('a2','#1A7A4A')}</td>
+      <td>${zbar('a3','#E8B020')}</td>
+      <td>${zbar('vel','#E8501A')}</td>
+      <td>${zbar('rec','#9B59B6')}</td>
+    </tr>`;
+  }
+
+  const totDurH=Math.floor(totDur/60),totDurM=totDur%60;
+  const totAvgStr=totSes?Math.round(totStr/totSes):0;
+  html+=`<tr class="total-row">
+    <td>TOTAL ESTÁGIO</td>
+    <td>${totSes}</td>
+    <td><span class="vol-chip">${(totVol/1000).toFixed(1)} km</span></td>
+    <td>${(totVol/totSes/1000).toFixed(1)} km</td>
+    <td>${totDurH}h ${totDurM}min</td>
+    <td><span class="stress-chip stress-vhigh">${totStr}</span></td>
+    <td>${totAvgStr}</td>
+    <td colspan="5"></td>
+  </tr></tbody>`;
+  tbl.innerHTML=html;
+}
+
+// ─── CHARTS SVG ──────────────────────────────────────────────────────────────
+function buildVolChart(){
+  const W=document.getElementById('volChart').clientWidth||900;
+  const H=220,pad={t:20,r:40,b:40,l:50};
+  const inner={w:W-pad.l-pad.r,h:H-pad.t-pad.b};
+  const vols=sessions.map(s=>s.vol);
+  const stresses=sessions.map(s=>s.stress);
+  const maxV=Math.max(...vols);
+  const maxS=Math.max(...stresses);
+  const n=sessions.length;
+  const bw=Math.max(8,(inner.w/n)-3);
+
+  const xPos=i=>pad.l+(i+.5)*(inner.w/n);
+  const yV=v=>pad.t+inner.h-(v/maxV)*inner.h;
+  const yS=v=>pad.t+inner.h-(v/maxS)*inner.h;
+
+  let bars='',line='',pts='';
+  sessions.forEach((s,i)=>{
+    const x=xPos(i)-bw/2;
+    const y=yV(s.vol);
+    const bh=inner.h-(y-pad.t);
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="url(#bg)" rx="2" opacity=".85"/>`;
+
+    const sx=xPos(i),sy=yS(s.stress);
+    line+=(i===0?`M${sx.toFixed(1)},${sy.toFixed(1)}`:`L${sx.toFixed(1)},${sy.toFixed(1)}`);
+    pts+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3" fill="#E8501A" stroke="white" stroke-width="1.5"/>`;
+  });
+
+  // X labels every 5
+  let xlabels='';
+  sessions.forEach((s,i)=>{
+    if(i%5===0||i===n-1){
+      xlabels+=`<text x="${xPos(i).toFixed(1)}" y="${(H-8).toFixed(1)}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">${i+1}</text>`;
+    }
+  });
+
+  document.getElementById('volChart').innerHTML=`<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#185FA5"/>
+        <stop offset="100%" stop-color="#A8CBEE"/>
+      </linearGradient>
+    </defs>
+    ${bars}
+    <path d="${line}" fill="none" stroke="#E8501A" stroke-width="2" stroke-linejoin="round"/>
+    ${pts}
+    ${xlabels}
+    <text x="${pad.l-8}" y="${pad.t}" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">${(maxV/1000).toFixed(0)}k</text>
+    <text x="${W-pad.r+8}" y="${pad.t}" text-anchor="start" font-family="DM Mono,monospace" font-size="9" fill="#E8501A">${maxS}</text>
+    <text x="${pad.l+inner.w/2}" y="${H}" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="#5A7A9A">nº sessão</text>
+  </svg>`;
+}
+
+function buildDonut(){
+  // Global zone averages
+  const zkeys=['a1','a2','a3','vel','rec','tec'];
+  const zcols={a1:'#3BA3D0',a2:'#1A7A4A',a3:'#E8B020',vel:'#E8501A',rec:'#9B59B6',tec:'#5A7A9A'};
+  const zlabels={a1:'A1 Aeróbio Ext.',a2:'A2 Aeróbio Int.',a3:'A3 Limiar',vel:'VEL/MÁX',rec:'Recuperação',tec:'Técnica'};
+  const avg={};
+  for(const k of zkeys) avg[k]=sessions.reduce((a,s)=>a+(s.zones[k]||0),0)/sessions.length;
+  const total=Object.values(avg).reduce((a,b)=>a+b,0);
+
+  const R=70,cx=90,cy=90,W=180,H=180;
+  let start=0,paths='';
+  for(const k of zkeys){
+    const pct=avg[k]/total;
+    if(pct<0.001) continue;
+    const angle=pct*2*Math.PI;
+    const x1=cx+R*Math.sin(start),y1=cy-R*Math.cos(start);
+    const x2=cx+R*Math.sin(start+angle),y2=cy-R*Math.cos(start+angle);
+    const large=angle>Math.PI?1:0;
+    paths+=`<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${zcols[k]}" stroke="white" stroke-width="2"/>`;
+    start+=angle;
+  }
+
+  let legend='';
+  for(const k of zkeys){
+    if(avg[k]<1) continue;
+    const pct=Math.round((avg[k]/total)*100);
+    legend+=`<div class="legend-item">
+      <div class="legend-dot" style="background:${zcols[k]}"></div>
+      <span>${zlabels[k]}</span>
+      <span class="legend-pct">${pct}%</span>
+    </div>`;
+  }
+
+  document.getElementById('globalDonut').innerHTML=`
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="flex-shrink:0">${paths}
+      <circle cx="${cx}" cy="${cy}" r="40" fill="white"/>
+      <text x="${cx}" y="${cy-6}" text-anchor="middle" font-family="Playfair Display,serif" font-size="22" font-weight="700" fill="#042C53">34</text>
+      <text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">SESSÕES</text>
+    </svg>
+    <div class="donut-legend">${legend}</div>`;
+}
+
+function buildWeekZones(){
+  const weeks=[
+    {label:'Sem 1',sessions:sessions.filter(s=>s.week===1)},
+    {label:'Sem 2',sessions:sessions.filter(s=>s.week===2)},
+    {label:'Sem 3',sessions:sessions.filter(s=>s.week===3)},
+  ];
+  const zkeys=['a1','a2','a3','vel','rec','tec'];
+  const zcols={a1:'#3BA3D0',a2:'#1A7A4A',a3:'#E8B020',vel:'#E8501A',rec:'#9B59B6',tec:'#5A7A9A'};
+  const W=document.getElementById('weekZonesChart').clientWidth||440;
+  const H=280,pad={t:20,r:20,b:40,l:50};
+  const inner={w:W-pad.l-pad.r,h:H-pad.t-pad.b};
+  const bw=inner.w/weeks.length*0.5;
+
+  let bars='',xlabels='';
+  weeks.forEach((w,wi)=>{
+    const n=w.sessions.length;
+    const avgs={};
+    for(const k of zkeys) avgs[k]=n?w.sessions.reduce((a,s)=>a+(s.zones[k]||0),0)/n:0;
+    const total=Object.values(avgs).reduce((a,b)=>a+b,0)||100;
+    const cx=pad.l+(wi+.5)*(inner.w/weeks.length);
+    let y=pad.t+inner.h;
+    for(const k of zkeys){
+      const pct=avgs[k]/total;
+      const bh=pct*inner.h;
+      y-=bh;
+      if(bh>2) bars+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${zcols[k]}" rx="2"/>`;
+    }
+    xlabels+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#042C53">${w.label}</text>`;
+  });
+
+  document.getElementById('weekZonesChart').innerHTML=`<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${bars}${xlabels}
+    <text x="${pad.l-8}" y="${pad.t}" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">100%</text>
+    <text x="${pad.l-8}" y="${pad.t+inner.h/2}" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">50%</text>
+  </svg>`;
+}
+
+function buildAbsZones(){
+  const weeks=[
+    {label:'Sem 1',sessions:sessions.filter(s=>s.week===1)},
+    {label:'Sem 2',sessions:sessions.filter(s=>s.week===2)},
+    {label:'Sem 3',sessions:sessions.filter(s=>s.week===3)},
+  ];
+  const zkeys=['a1','a2','a3','vel','rec','tec'];
+  const zcols={a1:'#3BA3D0',a2:'#1A7A4A',a3:'#E8B020',vel:'#E8501A',rec:'#9B59B6',tec:'#5A7A9A'};
+  const W=document.getElementById('absZonesChart').clientWidth||900;
+  const H=260,pad={t:20,r:20,b:50,l:60};
+  const inner={w:W-pad.l-pad.r,h:H-pad.t-pad.b};
+
+  // compute per-week, per-zone volume
+  const data=weeks.map(w=>{
+    const vol=w.sessions.reduce((a,s)=>a+s.vol,0);
+    const z={};
+    for(const k of zkeys) z[k]=w.sessions.reduce((a,s)=>a+(s.zones[k]||0),0)/w.sessions.length/100*vol/1000;
+    return{label:w.label,z,total:vol/1000};
+  });
+  const maxTotal=Math.max(...data.map(d=>d.total));
+  const numZ=zkeys.length;
+  const groupW=inner.w/weeks.length;
+  const bw=groupW/numZ*0.7;
+
+  let bars='',xlabels='';
+  data.forEach((d,wi)=>{
+    const gx=pad.l+wi*groupW;
+    zkeys.forEach((k,ki)=>{
+      const x=gx+ki*(groupW/numZ)+groupW*0.15;
+      const h=(d.z[k]/maxTotal)*inner.h;
+      const y=pad.t+inner.h-h;
+      if(h>1) bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${zcols[k]}" rx="2"/>`;
+    });
+    xlabels+=`<text x="${(gx+groupW/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#042C53">${d.label}</text>`;
+    xlabels+=`<text x="${(gx+groupW/2).toFixed(1)}" y="${H-22}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">${d.total.toFixed(1)} km</text>`;
+  });
+
+  // Y axis
+  let yaxis='';
+  for(let i=0;i<=4;i++){
+    const val=(maxTotal*i/4).toFixed(1);
+    const y=pad.t+inner.h-(i/4)*inner.h;
+    yaxis+=`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W-pad.r}" y2="${y.toFixed(1)}" stroke="#EEF4FA" stroke-width="1"/>`;
+    yaxis+=`<text x="${(pad.l-6).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">${val}</text>`;
+  }
+
+  document.getElementById('absZonesChart').innerHTML=`<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${yaxis}${bars}${xlabels}
+    <text x="${pad.l}" y="${H}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#5A7A9A">km</text>
+  </svg>`;
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  filterSessions('all');
+  buildSummary();
+  buildVolChart();
+  buildDonut();
+  buildWeekZones();
+  buildAbsZones();
+  document.querySelectorAll('.week-tab').forEach(t=>{
+    t.addEventListener('click',()=>filterSessions(t.dataset.week));
+  });
+  // Sticky nav active
+  const secs=document.querySelectorAll('section[id]');
+  const links=document.querySelectorAll('.sticky-nav a');
+  window.addEventListener('scroll',()=>{
+    let cur='';
+    secs.forEach(s=>{if(s.offsetTop-100<=window.scrollY)cur=s.id;});
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
+  });
+});
+
+</script>
+</body>
+</html>
